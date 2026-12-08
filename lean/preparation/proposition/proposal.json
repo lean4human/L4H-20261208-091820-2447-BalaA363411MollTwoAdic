@@ -1,0 +1,87 @@
+{
+  "clauses": [
+    {
+      "excerpt": "\\prod_{k=0}^{n}(1+k\\sqrt{-3})=a(n)+b(n)\\sqrt{-3}.",
+      "id": "real-coordinate",
+      "lean_fragment": "def balaA363411Real (n : ℕ) : ℤ :=\n  (∏ k ∈ Finset.range (n + 1), (⟨1, (k : ℤ)⟩ : Zsqrtd (-3))).re",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for every prime \\(p\\) with \\(p=2\\)",
+      "id": "prime-two",
+      "lean_fragment": "∀ p : ℕ, Nat.Prime p → p = 2 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\lim_{n\\to\\infty}\\frac{v_p(a(n))}{n}=\\frac12.",
+      "id": "valuation-limit",
+      "lean_fragment": "Filter.Tendsto (fun n : ℕ => (padicValInt p (balaA363411Real n) : ℝ) / (n : ℝ))\n      Filter.atTop (nhds (1 / 2 : ℝ))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-8da4f3ca2d343f8372b448fb784dffb9bfa2a6c7",
+  "reading": {
+    "en": {
+      "contribution": "The target defines the OEIS A363411 integer coordinate with both product endpoints and expresses the conjectured rate by a real limit.",
+      "credit": "Peter Bala introduced clause (i) in OEIS A363411 revision 2 on June 1, 2023. It appears in COMMENT in revision 18 of March 27, 2025. Victor H. Moll’s 2012 Conjecture 5.5 concerns the signed real coordinate of a Gaussian integer product.",
+      "motivation": "Bala’s proposed analogue of Moll’s Conjecture 5.5 gives the rate of growth of prime valuations for the real coordinate of a quadratic integer product. Clause (i) fixes the rate at the prime 2.",
+      "statement": "For each integer \\(n\\ge 0\\), define the integer coordinates \\(a(n)\\) and \\(b(n)\\) by\n\n$$\n\\prod_{k=0}^{n}(1+k\\sqrt{-3})=a(n)+b(n)\\sqrt{-3}.\n$$\n\nThe real coordinate \\(a(n)\\) is OEIS A363411. Clause (i) of Bala’s analogue of Moll’s Conjecture 5.5 states that for every prime \\(p\\) with \\(p=2\\),\n\n$$\n\\lim_{n\\to\\infty}\\frac{v_p(a(n))}{n}=\\frac12.\n$$\n\nThis is the asymptotic equivalence \\(v_2(a(n))\\sim n/2\\).",
+      "title": "Bala’s 2-adic valuation conjecture for OEIS A363411"
+    },
+    "zh": {
+      "contribution": "目标保留 OEIS A363411 乘积的两个端点及其整数实坐标，用实数极限表达所猜测的增长速率。",
+      "credit": "Peter Bala 于 2023 年 6 月 1 日在 OEIS A363411 第 2 版提出第 (i) 项。2025 年 3 月 27 日的第 18 版 COMMENT 保留该项。Victor H. Moll 2012 年的猜想 5.5 使用高斯整数乘积的带符号实坐标。",
+      "motivation": "Bala 将 Moll 猜想 5.5 类比到二次整数乘积的实坐标。第 (i) 项给出素数 2 处赋值的增长速率。",
+      "statement": "对每个整数 \\(n\\ge 0\\)，按下式定义整数坐标 \\(a(n)\\) 和 \\(b(n)\\)。\n\n$$\n\\prod_{k=0}^{n}(1+k\\sqrt{-3})=a(n)+b(n)\\sqrt{-3}.\n$$\n\n实坐标 \\(a(n)\\) 是 OEIS A363411。Bala 对 Moll 猜想 5.5 的类比第 (i) 项断言，对每个满足 \\(p=2\\) 的素数 \\(p\\)，都有下列极限。\n\n$$\n\\lim_{n\\to\\infty}\\frac{v_p(a(n))}{n}=\\frac12.\n$$\n\n这等价于渐近式 \\(v_2(a(n))\\sim n/2\\)。",
+      "title": "Bala 的 OEIS A363411 实坐标 2-adic 赋值猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-091820-2447-BalaA363411MollTwoAdic",
+  "review_scope": {
+    "boundary_cases": "The factor k = 0 is one, so a(0) = 1, and the k = 1 factor gives a(1) = 1. Lean’s division at n = 0 affects only one index.",
+    "correspondence": {
+      "conclusion": "The real-valued sequence v_2(a(n))/n tends to 1/2 as n tends to infinity.",
+      "correspondence": "Specialize the prime argument to 2 using Nat.prime_two. Conversely, substitute p = 2. For positive n, dividing by n/2 multiplies the ratio v_2(a(n))/n by 2, giving the literal asymptotic ratio tending to 1.",
+      "definitions": "Zsqrtd (-3) represents a + b sqrt(-3), and .re projects a. Finset.range (n + 1) contains exactly the stated indices. For nonzero integers padicValInt p computes the exponent of p in the absolute value.",
+      "hypotheses": "The indices are natural numbers and the prime argument is fixed to 2. The real coordinate is 1 modulo 3 at every index, so all valuations refer to nonzero integers.",
+      "reviewer": "site-review-JLeupfSRKuRRnrQhKJLsSLpdiXYHr8hEZLW9hat11xc",
+      "scope": "A363411 real coordinate at p = 2 in clause (i). The same entry’s clause (ii) treats p congruent to 1 modulo 6. A363412 treats the companion coordinate b(n).",
+      "source_statement": "OEIS A363411 revision 18, COMMENT clause (i), states v_2(a(n)) ~ n/2 as n tends to infinity. The NAME field defines a(n) and OFFSET gives the starting index."
+    },
+    "dependencies": "OEIS A363411 revision 18 and the revision 2 history. Mathlib supplies Zsqrtd, padicValInt and the real topology. The pinned TrureTuring declaration BalaA363411.real_one verifies nonvanishing via congruence modulo 3.",
+    "domains": "Natural indices and prime parameters, integer quadratic coordinates and valuations, and real division and limit.",
+    "nonvacuity": "Nat.prime_two discharges the prime guard. The product exists at every index and its real coordinate is congruent to 1 modulo 3.",
+    "preparer": "site-publication-8da4f3ca2d343f8372b448fb784dffb9bfa2a6c7",
+    "reviewer": "site-review-JLeupfSRKuRRnrQhKJLsSLpdiXYHr8hEZLW9hat11xc",
+    "source_sha256": "a9c8c0010ca2d3cf782dc19c1557b3468edb0b6f6fe12377907e2801644f9a67",
+    "target_digest": "81cd6912b5798d836eb5b6e86614870a7ea2aeb5e37b12c96510ff08df0d4624"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Peter Bala"
+    ],
+    "locator": "A363411/internal, revision 18 (March 27, 2025), COMMENT “(i) the 2-adic valuation v_2(a(n)) ~ n/2 as n -> oo.” The NAME and OFFSET fields give the product and its starting index.",
+    "path": "README.md",
+    "prior_credit": "Victor H. Moll posed Conjecture 5.5 for the sequence from his Gaussian integer product. Peter Bala posed the real-coordinate analogue for A363411. At the cited TrureTuring revision, BalaA363411.real_one proves the real-coordinate congruence modulo three and BalaA363411.result establishes the separate five-adic formula.",
+    "revision": "8da4f3ca2d343f8372b448fb784dffb9bfa2a6c7",
+    "sha256": "a9c8c0010ca2d3cf782dc19c1557b3468edb0b6f6fe12377907e2801644f9a67"
+  },
+  "source_digest": "a9c8c0010ca2d3cf782dc19c1557b3468edb0b6f6fe12377907e2801644f9a67",
+  "sources": {
+    "README.md": {
+      "sha256": "a9c8c0010ca2d3cf782dc19c1557b3468edb0b6f6fe12377907e2801644f9a67"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.NumberTheory.Zsqrtd.Basic\nimport Mathlib.NumberTheory.Padics.PadicVal.Basic\nimport Mathlib.Topology.Instances.Real.Lemmas\n\n/-- The integer real coordinate of the product in OEIS A363411. -/\ndef balaA363411Real (n : ℕ) : ℤ :=\n  (∏ k ∈ Finset.range (n + 1), (⟨1, (k : ℤ)⟩ : Zsqrtd (-3))).re\n\n/-- The prime-two case of Bala's analogue of Moll's Conjecture 5.5. -/\ndef wishpool_target_prop : Prop :=\n  ∀ p : ℕ, Nat.Prime p → p = 2 →\n    Filter.Tendsto (fun n : ℕ => (padicValInt p (balaA363411Real n) : ℝ) / (n : ℝ))\n      Filter.atTop (nhds (1 / 2 : ℝ))\n",
+    "state": "preparing",
+    "target_digest": "81cd6912b5798d836eb5b6e86614870a7ea2aeb5e37b12c96510ff08df0d4624"
+  },
+  "target_id": "proposition"
+}

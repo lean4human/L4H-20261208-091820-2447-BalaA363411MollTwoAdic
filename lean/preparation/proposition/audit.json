@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The initial coordinates are a(0) = a(1) = 1. The frozen expression also computes the next three published values -5, -32 and 112.",
+      "clause": "real-coordinate",
+      "conclusion": "The defined real coordinate agrees pointwise with the A363411 product.",
+      "definitions": "Zsqrtd (-3) multiplies integer pairs with sqrt(-3) squared equal to -3, and the projection re selects the real coordinate.",
+      "dependencies": "The A363411 NAME, OFFSET and initial data. The pinned TrureTuring definitions P and a agree definitionally with the frozen coordinate.",
+      "hypotheses": "The index starts at 0 and the quadratic ring parameter is -3.",
+      "nonvacuity": "Every real coordinate is 1 modulo 3 and consequently nonzero.",
+      "quantifiers": "Each natural n determines the factor indices k from 0 through n, inclusive.",
+      "scope_and_credit": "The real coordinate is Peter Bala’s A363411. Its companion coordinate is A363412.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Specializing to p = 2 uses Nat.prime_two and reflexivity.",
+      "clause": "prime-two",
+      "conclusion": "The guarded proposition is equivalent to the proposition evaluated at p = 2.",
+      "definitions": "Nat.Prime is primality on natural numbers.",
+      "dependencies": "The A363411 COMMENT and Mathlib’s Nat.prime_two.",
+      "hypotheses": "A363411 clause (i) specifies the prime 2.",
+      "nonvacuity": "2 is prime and satisfies the equality guard.",
+      "quantifiers": "The parameter p ranges over natural numbers with Nat.Prime p and p = 2.",
+      "scope_and_credit": "Clause (i) singles out 2. Bala’s clause (ii) assigns the limit 1/(p-1) to primes p congruent to 1 modulo 6.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The Lean quotient at n = 0 has no effect on the limit at Filter.atTop.",
+      "clause": "valuation-limit",
+      "conclusion": "v_2(a(n))/n tends to 1/2, equivalently v_2(a(n))/(n/2) tends to 1.",
+      "definitions": "padicValInt p is the exponent of p in a nonzero signed integer. The casts make the quotient real and nhds (1 / 2 : ℝ) gives the limit.",
+      "dependencies": "Mathlib’s integer valuation and real topology, and the congruence modulo 3 from the pinned BalaA363411.real_one declaration.",
+      "hypotheses": "The real coordinate stays nonzero for every n, and the ratios in the original asymptotic statement use positive n.",
+      "nonvacuity": "There are arbitrarily large positive indices with defined finite valuations.",
+      "quantifiers": "The limit runs along all natural indices tending to infinity.",
+      "scope_and_credit": "Peter Bala’s statement appears in A363411 revisions 2 and 18. Moll’s Conjecture 5.5 motivates it via the Gaussian integer product.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "fd972a7a16e28a53e5b90d30655bff88057499d1913b1b660dc23467726a0207",
+  "repository": "lean4human/L4H-20261208-091820-2447-BalaA363411MollTwoAdic",
+  "reviewer_operation": "site-review-JLeupfSRKuRRnrQhKJLsSLpdiXYHr8hEZLW9hat11xc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The cited OEIS entry records the real coordinate in NAME and OFFSET and the full asymptotic assertion in COMMENT clause (i). The Lean target uses the same finite factor set and coefficient, fixes p = 2, and states the same limit after a constant rescaling of the literal asymptotic ratio. The revision 2 diff gives the original proposer and date. Independent compilation checks the coordinate identity, all-index nonvanishing, sample data, the prime guard and the limit rescaling. The pinned upstream results concern the separate 5-adic formula, the Type 1 prefix through 101, and two 3-adic assertions about the companion coordinate.",
+  "source_digest": "a9c8c0010ca2d3cf782dc19c1557b3468edb0b6f6fe12377907e2801644f9a67",
+  "target_id": "proposition"
+}

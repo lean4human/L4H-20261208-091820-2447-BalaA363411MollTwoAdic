@@ -24,6 +24,30 @@
           "value": "该极限给出实坐标的 2-adic 赋值随乘积因子数增长的一阶速率。"
         }
       },
+      "review": {
+        "boundary_cases": "The factor k = 0 is one, so a(0) = 1, and the k = 1 factor gives a(1) = 1. Lean’s division at n = 0 affects only one index.",
+        "correspondence": {
+          "conclusion": "The real-valued sequence v_2(a(n))/n tends to 1/2 as n tends to infinity.",
+          "correspondence": "Specialize the prime argument to 2 using Nat.prime_two. Conversely, substitute p = 2. For positive n, dividing by n/2 multiplies the ratio v_2(a(n))/n by 2, giving the literal asymptotic ratio tending to 1.",
+          "definitions": "Zsqrtd (-3) represents a + b sqrt(-3), and .re projects a. Finset.range (n + 1) contains exactly the stated indices. For nonzero integers padicValInt p computes the exponent of p in the absolute value.",
+          "hypotheses": "The indices are natural numbers and the prime argument is fixed to 2. The real coordinate is 1 modulo 3 at every index, so all valuations refer to nonzero integers.",
+          "reviewer": "site-review-JLeupfSRKuRRnrQhKJLsSLpdiXYHr8hEZLW9hat11xc",
+          "scope": "A363411 real coordinate at p = 2 in clause (i). The same entry’s clause (ii) treats p congruent to 1 modulo 6. A363412 treats the companion coordinate b(n).",
+          "source_statement": "OEIS A363411 revision 18, COMMENT clause (i), states v_2(a(n)) ~ n/2 as n tends to infinity. The NAME field defines a(n) and OFFSET gives the starting index."
+        },
+        "dependencies": "OEIS A363411 revision 18 and the revision 2 history. Mathlib supplies Zsqrtd, padicValInt and the real topology. The pinned TrureTuring declaration BalaA363411.real_one verifies nonvanishing via congruence modulo 3.",
+        "domains": "Natural indices and prime parameters, integer quadratic coordinates and valuations, and real division and limit.",
+        "evidence": {
+          "audit_sha256": "2476d0ce3a6af830d84e10a79a3f6f2ba7cb84edf90d388f48925cc461b4e6f8",
+          "owner_pull_request": 1,
+          "proposal_sha256": "fd972a7a16e28a53e5b90d30655bff88057499d1913b1b660dc23467726a0207"
+        },
+        "nonvacuity": "Nat.prime_two discharges the prime guard. The product exists at every index and its real coordinate is congruent to 1 modulo 3.",
+        "preparer": "site-publication-8da4f3ca2d343f8372b448fb784dffb9bfa2a6c7",
+        "reviewer": "site-review-JLeupfSRKuRRnrQhKJLsSLpdiXYHr8hEZLW9hat11xc",
+        "source_sha256": "a9c8c0010ca2d3cf782dc19c1557b3468edb0b6f6fe12377907e2801644f9a67",
+        "target_digest": "81cd6912b5798d836eb5b6e86614870a7ea2aeb5e37b12c96510ff08df0d4624"
+      },
       "source": {
         "authors": [
           "Peter Bala"
@@ -34,7 +58,7 @@
         "revision": "8da4f3ca2d343f8372b448fb784dffb9bfa2a6c7",
         "sha256": "a9c8c0010ca2d3cf782dc19c1557b3468edb0b6f6fe12377907e2801644f9a67"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "81cd6912b5798d836eb5b6e86614870a7ea2aeb5e37b12c96510ff08df0d4624"
     }
   }
